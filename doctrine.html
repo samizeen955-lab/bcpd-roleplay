@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BCPD — Department Doctrine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#081c2f;
+  --steel:#0f2f4a;
+  --glass:rgba(15,25,35,.7);
+  --text:#e9eef4;
+  --accent:#4da3ff;
+  --line:rgba(255,255,255,.1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:black;
+  color:var(--text);
+  font-family:'IBM Plex Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+header{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:70px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 40px;
+  backdrop-filter:blur(14px);
+  background:linear-gradient(90deg,rgba(8,28,47,.45),rgba(0,0,0,.25));
+  z-index:1000;
+}
+header.scrolled{background:var(--glass)}
+.logo img{height:44px}
+
+nav a{
+  font-family:'Montserrat',sans-serif;
+  color:var(--text);
+  text-decoration:none;
+  margin:0 18px;
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  position:relative;
+}
+nav a.active::after,
+nav a:hover::after{
+  content:"";
+  position:absolute;
+  bottom:-6px;left:0;
+  width:100%;height:2px;
+  background:var(--accent);
+}
+
+/* ================= HERO ================= */
+.hero{
+  height:95vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  background:
+    linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.95)),
+    url("assets/hq.jpg") center/cover no-repeat;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("assets/officers_bg.jpg") center/cover no-repeat;
+  opacity:.18;
+  filter:blur(2px);
+  transform:scale(1.05);
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,.03) 0px,
+      rgba(255,255,255,.03) 1px,
+      transparent 2px,
+      transparent 5px
+    );
+  pointer-events:none;
+}
+
+.hero-title{z-index:5}
+.hero-title h1{
+  font-family:'Montserrat',sans-serif;
+  font-size:42px;
+  letter-spacing:7px;
+}
+.hero-title h2{
+  font-family:'Montserrat',sans-serif;
+  font-size:14px;
+  letter-spacing:4px;
+  color:var(--accent);
+  margin-top:12px;
+}
+
+/* ================= SECTION BASE ================= */
+section{padding:130px 10%;position:relative}
+.section-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:26px;
+  letter-spacing:4px;
+  margin-bottom:40px;
+}
+.divider{
+  width:140px;height:2px;
+  background:var(--accent);
+  margin-bottom:60px;
+}
+
+/* ================= OFFICERS VISUAL ================= */
+.officer-visual{
+  margin-top:100px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+.officer-visual img{
+  width:100%;
+  filter:grayscale(100%) contrast(120%);
+  box-shadow:0 0 60px rgba(0,0,0,.9);
+}
+.officer-visual p{
+  line-height:2;
+  font-size:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header id="top">
+  <div class="logo"><img src="assets/logo.png"></div>
+  <nav>
+    <a href="index.html">Welcome</a>
+    <a href="doctrine.html">Doctrine</a>
+    <a href="command.html">Command</a>
+    <a href="officers.html">Officers</a>
+    <a href="recruitment.html">Recruitment</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-title">
+    <h1>DEPARTMENT DOCTRINE</h1>
+    <h2>AUTHORITY THROUGH DISCIPLINE</h2>
+  </div>
+</section>
+
+<!-- ================= ADDED: CHIEF WHEN HE WAS YOUNG ================= -->
+<section>
+  <div class="section-title">THE CHIEF — EARLY SERVICE</div>
+  <div class="divider"></div>
+
+  <div class="officer-visual">
+    <img src="assets/chief_young.jpg">
+    <p>
+      I entered this department without legacy, without privilege, and without illusion.
+      What I learned first was not how to command — but how to obey.
+      <br><br>
+      Authority is not born from volume or force.
+      It is built through consistency, restraint, and loyalty to something larger than oneself.
+      <br><br>
+      In my earliest years, mistakes were lessons written in silence.
+      Every correction reinforced the truth that discipline protects both the officer and the city.
+      <br><br>
+      This department does not exist to react to chaos.
+      It exists to outlast it.
+      That truth carried me from patrol to command, and it must carry you forward.
+      <br><br>
+      <strong>— الترجمة العربية —</strong><br><br>
+      دخلتُ هذا الجهاز دون إرثٍ أو امتياز، ودون أوهام.
+      أول ما تعلمته لم يكن كيف آمر، بل كيف أطيع.
+      <br><br>
+      السلطة لا تُولد من الصوت العالي أو القوة،
+      بل تُبنى من الانضباط، والاستمرارية، والولاء لما هو أعظم من الفرد.
+      <br><br>
+      في سنواتي الأولى، كانت الأخطاء دروسًا صامتة.
+      وكل تصحيح كان يؤكد حقيقة واحدة:
+      الانضباط يحمي الضابط ويحمي المدينة.
+      <br><br>
+      هذا الجهاز لا يوجد ليرد على الفوضى،
+      بل ليصمد حتى تنهك الفوضى نفسها.
+      هذه الحقيقة حملتني من الدوريات إلى القيادة،
+      ويجب أن تحملكم أنتم أيضًا إلى الأمام.
+    </p>
+  </div>
+</section>
+
+<!-- ================= ADDED: LEGENDARY WISDOM ================= -->
+<section>
+  <div class="section-title">LEGENDARY WISDOM</div>
+  <div class="divider"></div>
+
+  <div class="officer-visual">
+    <img src="assets/legendary_wide_1.jpg">
+    <p>
+      Time tests institutions harder than conflict.
+      Those built on impulse fade.
+      Those built on discipline endure.
+      <br><br>
+      Order is rarely celebrated, because its success is invisible.
+      Only its absence is remembered.
+      <br><br>
+      <strong>— الترجمة العربية —</strong><br><br>
+      الزمن يختبر المؤسسات أقسى من أي صراع.
+      ما يُبنى على الاندفاع ينهار،
+      وما يُبنى على الانضباط يدوم.
+      <br><br>
+      النظام نادرًا ما يُحتفى به،
+      لأن نجاحه غير مرئي.
+      غيابه فقط هو ما يُلاحظ.
+    </p>
+  </div>
+
+  <div class="officer-visual">
+    <img src="assets/legendary_wide_2.jpg">
+    <p>
+      The strength of a department is not measured by fear,
+      but by the trust it earns through restraint and clarity of command.
+      <br><br>
+      Legacy is not created in moments of force,
+      but in years of controlled resolve.
+      <br><br>
+      <strong>— الترجمة العربية —</strong><br><br>
+      قوة الجهاز لا تُقاس بالخوف،
+      بل بالثقة التي يكسبها عبر ضبط النفس ووضوح القيادة.
+      <br><br>
+      الإرث لا يُصنع في لحظات القوة،
+      بل في سنوات من الحزم المنضبط.
+    </p>
+  </div>
+</section>
+
+<script>
+window.addEventListener("scroll",()=>{
+  document.getElementById("top")
+    .classList.toggle("scrolled",window.scrollY>40);
+});
+</script>
+
+</body>
+</html>

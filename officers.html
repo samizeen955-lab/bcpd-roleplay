@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BCPD — Officers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Orbitron:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#4cc3ff;
+  --glass:rgba(8,16,28,.65);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Inter,system-ui;
+  background:
+    linear-gradient(rgba(5,10,20,.88),rgba(5,10,20,.92)),
+    url("assets/images/officers-bg.jpg") center/cover fixed;
+  color:#e8f4ff;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  display:flex;justify-content:center;
+  gap:40px;
+  padding:18px;
+  background:rgba(5,10,20,.55);
+  backdrop-filter:blur(10px);
+  z-index:10;
+}
+nav a{
+  color:#cfeaff;
+  text-decoration:none;
+  font-family:Orbitron;
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+/* HERO */
+header{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:100px 20px 40px;
+}
+header h1{font-family:Cinzel;font-size:52px;letter-spacing:4px}
+header h2{margin-top:10px;font-size:14px;letter-spacing:4px;color:var(--blue)}
+header p{
+  max-width:960px;
+  margin-top:40px;
+  font-family:Cinzel;
+  font-size:22px;
+  line-height:1.9;
+}
+
+/* SECTION */
+section{padding:80px 60px}
+
+/* RANK SEPARATOR */
+.rank-separator{
+  margin:90px 0 30px;
+  text-align:center;
+  font-family:Orbitron;
+  letter-spacing:4px;
+  font-size:14px;
+  color:var(--blue);
+  position:relative;
+}
+.rank-separator::after{
+  content:"";
+  display:block;
+  width:140px;
+  height:2px;
+  background:var(--blue);
+  margin:12px auto 0;
+  opacity:.5;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:40px;
+}
+
+/* CARD */
+.card{
+  background:var(--glass);
+  backdrop-filter:blur(14px);
+  border-radius:18px;
+  padding:26px 22px 28px;
+  text-align:center;
+  cursor:pointer;
+  transform:translateY(30px);
+  opacity:0;
+  animation:fadeUp .8s forwards;
+  box-shadow:0 0 40px rgba(0,0,0,.6);
+  transition:.5s;
+}
+.card:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 0 80px rgba(76,195,255,.45);
+}
+
+/* PHOTO */
+.photo{
+  width:120px;height:120px;
+  border-radius:50%;
+  margin:0 auto 14px;
+  background-size:cover;
+  background-position:center;
+  border:3px solid var(--blue);
+}
+
+/* TEXT */
+.name{font-family:Orbitron;font-size:17px}
+.rank{font-size:13px;color:var(--blue);margin-top:4px}
+.badge{margin-top:8px;font-size:11px;opacity:.7}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:99;
+}
+.modal.active{display:flex}
+
+.modal-content{
+  background:rgba(10,20,40,.9);
+  border:1px solid var(--blue);
+  border-radius:20px;
+  padding:40px;
+  width:90%;
+  max-width:520px;
+  text-align:center;
+  animation:scaleIn .4s ease;
+}
+.modal .photo{width:140px;height:140px}
+.modal h3{font-family:Orbitron;margin-top:20px}
+.modal p{margin-top:10px;font-size:14px;opacity:.85}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes scaleIn{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Welcome</a>
+  <a href="doctrine.html">Doctrine</a>
+  <a href="command.html">Command</a>
+  <a href="officers.html">Officers</a>
+  <a href="recruitment.html">Recruitment</a>
+</nav>
+
+<header>
+  <h1>THE OFFICERS</h1>
+  <h2>BOBONY CITY POLICE DEPARTMENT</h2>
+  <p>
+    Authority is not granted by rank alone — it is forged through discipline,
+    restraint, and the willingness to stand firm when others falter.
+  </p>
+</header>
+
+<section id="officers"></section>
+
+<div class="modal" id="modal">
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+<script>
+const officers = [
+{id:100,name:"BIG LAINE",rank:"Chief Of Police",group:"Command"},
+{id:201,name:"Leonardo Anderson",rank:"Deputy Chief",group:"Command"},
+{id:202,name:"Captain",rank:"Captain",group:"Command"},
+
+{id:205,name:"Lieutenant CPU",rank:"Lieutenant",group:"Supervisors"},
+{id:206,name:"Lieutenant DB",rank:"Lieutenant",group:"Supervisors"},
+{id:207,name:"Lieutenant SVU",rank:"Lieutenant",group:"Supervisors"},
+{id:400,name:"Driss Charibi",rank:"Lieutenant",group:"Supervisors"},
+{id:454,name:"Butika Laasba",rank:"Lieutenant",group:"Supervisors"},
+{id:550,name:"Lkhder Bounouwara",rank:"Lieutenant",group:"Supervisors"},
+
+{id:450,name:"Alvario Carlos",rank:"Senior Lead Officer",group:"Officers"},
+{id:451,name:"Biggy Bouzbeta",rank:"Senior Lead Officer",group:"Officers"},
+{id:452,name:"Khokho Bla3",rank:"Senior Lead Officer",group:"Officers"},
+{id:453,name:"Akimbo Plaza",rank:"Senior Lead Officer",group:"Officers"},
+{id:551,name:"Hytex Nourino",rank:"Police Officer II",group:"Officers"},
+{id:552,name:"Bouchta El Fachel",rank:"Police Officer II",group:"Officers"},
+
+{id:600,name:"Arrid",rank:"Cadet",group:"Cadets"},
+{id:601,name:"Serghini Mouad",rank:"Cadet",group:"Cadets"},
+{id:602,name:"Pedro Gonzalez",rank:"Cadet",group:"Cadets"},
+{id:603,name:"Sazzad Lvombra",rank:"Cadet",group:"Cadets"},
+{id:625,name:"Unassigned Cadet",rank:"Cadet",group:"Cadets"},
+{id:604,name:"Omega Falkaw",rank:"Cadet",group:"Cadets"},
+{id:605,name:"Ntx Lvombra",rank:"Cadet",group:"Cadets"},
+{id:606,name:"Youness",rank:"Cadet",group:"Cadets"},
+{id:607,name:"Khatyan Ben Abu",rank:"Cadet",group:"Cadets"},
+{id:608,name:"Catalina Martinez",rank:"Cadet",group:"Cadets"},
+{id:609,name:"James Arthur",rank:"Cadet",group:"Cadets"},
+{id:610,name:"Ryllie S Kennedy",rank:"Cadet",group:"Cadets"},
+{id:611,name:"Alluka Laine",rank:"Cadet",group:"Cadets"},
+{id:612,name:"Locco Benhdidan",rank:"Cadet",group:"Cadets"},
+{id:613,name:"Gustavo Fring",rank:"Cadet",group:"Cadets"},
+{id:614,name:"Nabati Nourino",rank:"Cadet",group:"Cadets"},
+{id:615,name:"Alex Diviero",rank:"Cadet",group:"Cadets"},
+{id:616,name:"Soufiane BEN Hdidan",rank:"Cadet",group:"Cadets"},
+{id:617,name:"Bristol Parker",rank:"Cadet",group:"Cadets"},
+{id:618,name:"Ces4r",rank:"Cadet",group:"Cadets"},
+{id:619,name:"ACE Luciano",rank:"Cadet",group:"Cadets"},
+{id:620,name:"Roman Guzman",rank:"Cadet",group:"Cadets"},
+{id:621,name:"Tikhicha",rank:"Cadet",group:"Cadets"},
+{id:622,name:"Par Default",rank:"Cadet",group:"Cadets"},
+{id:623,name:"dib",rank:"Cadet",group:"Cadets"},
+{id:624,name:"Noureddine Chinwi",rank:"Cadet",group:"Cadets"},
+];
+
+const container=document.getElementById("officers");
+const modal=document.getElementById("modal");
+const modalContent=document.getElementById("modalContent");
+
+["Command","Supervisors","Officers","Cadets"].forEach(group=>{
+  const sep=document.createElement("div");
+  sep.className="rank-separator";
+  sep.textContent=group.toUpperCase();
+  container.appendChild(sep);
+
+  const grid=document.createElement("div");
+  grid.className="grid";
+
+  officers.filter(o=>o.group===group).forEach((o,i)=>{
+    const c=document.createElement("div");
+    c.className="card";
+    c.style.animationDelay=`${i*0.05}s`;
+    c.innerHTML=`
+      <div class="photo" style="background-image:url('photos/${o.id}.jpg')"></div>
+      <div class="name">${o.name}</div>
+      <div class="rank">${o.rank}</div>
+      <div class="badge">Badge #${o.id}</div>
+    `;
+    c.onclick=()=>{
+      modal.classList.add("active");
+      modalContent.innerHTML=`
+        <div class="photo" style="background-image:url('photos/${o.id}.jpg')"></div>
+        <h3>${o.name}</h3>
+        <p>${o.rank}</p>
+        <p>Badge #${o.id}</p>
+      `;
+    };
+    grid.appendChild(c);
+  });
+
+  container.appendChild(grid);
+});
+
+modal.onclick=()=>modal.classList.remove("active");
+</script>
+
+</body>
+</html>

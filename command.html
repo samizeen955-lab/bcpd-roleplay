@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BCPD — Chain of Command</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans:wght@300;400;500&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#071726;
+  --steel:#0c2438;
+  --glass:rgba(6,14,22,.8);
+  --text:#eaf1f8;
+  --accent:#5fa8ff;
+  --line:rgba(255,255,255,.18);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:black;
+  color:var(--text);
+  font-family:'IBM Plex Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+header{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:72px;
+  padding:0 45px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  backdrop-filter:blur(14px);
+  background:linear-gradient(90deg,rgba(7,23,38,.55),rgba(0,0,0,.35));
+  z-index:1000;
+}
+header.scrolled{background:var(--glass)}
+
+.logo img{height:46px}
+
+nav a{
+  font-family:'Montserrat',sans-serif;
+  color:var(--text);
+  text-decoration:none;
+  margin:0 20px;
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  position:relative;
+}
+nav a.active::after,
+nav a:hover::after{
+  content:"";
+  position:absolute;
+  bottom:-8px;
+  left:0;
+  width:100%;
+  height:2px;
+  background:var(--accent);
+}
+
+/* ================= HERO ================= */
+.hero{
+  height:85vh;
+  padding-top:72px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:
+    linear-gradient(rgba(0,0,0,.88),rgba(0,0,0,.96)),
+    url("assets/grid.png") center/cover repeat;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("assets/seal.png") center/45% no-repeat;
+  opacity:.06;
+}
+
+.hero h1{
+  font-family:'Cinzel',serif;
+  font-size:44px;
+  letter-spacing:8px;
+  animation:titleReveal 2.2s forwards;
+}
+.hero h2{
+  font-family:'Cinzel',serif;
+  font-size:15px;
+  letter-spacing:4px;
+  color:var(--accent);
+  margin-top:18px;
+  opacity:0;
+  animation:titleReveal 2.2s .9s forwards;
+}
+
+/* ================= DOCTRINE SPEECH ================= */
+.doctrine{
+  max-width:920px;
+  margin:140px auto;
+  padding:0 12%;
+  position:relative;
+}
+.doctrine::before{
+  content:"";
+  position:absolute;
+  left:-40px;
+  top:0;
+  width:2px;
+  height:100%;
+  background:var(--accent);
+  opacity:.3;
+}
+.doctrine p{
+  font-size:17px;
+  line-height:2.2;
+  margin-bottom:40px;
+  opacity:0;
+  animation:fadeUp 1.6s forwards;
+}
+.doctrine p:nth-child(1){animation-delay:.3s}
+.doctrine p:nth-child(2){animation-delay:.6s}
+.doctrine p:nth-child(3){animation-delay:.9s}
+.doctrine p:nth-child(4){animation-delay:1.2s}
+.doctrine p:nth-child(5){animation-delay:1.5s}
+
+/* ================= COMMAND SCHEMA ================= */
+.command{
+  position:relative;
+  padding:160px 0;
+}
+.schema{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:70px;
+  position:relative;
+}
+.schema::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:linear-gradient(to bottom,transparent,var(--accent),transparent);
+  animation:flow 7s linear infinite;
+}
+
+/* ================= RANK NODE ================= */
+.rank{
+  width:360px;
+  background:rgba(8,18,28,.72);
+  border:1px solid var(--line);
+  padding:34px 30px;
+  text-align:center;
+  transition:.4s;
+  position:relative;
+}
+.rank::before{
+  content:"";
+  position:absolute;
+  top:-35px;
+  left:50%;
+  width:2px;
+  height:35px;
+  background:var(--accent);
+  transform:translateX(-50%);
+  opacity:.4;
+}
+.rank:hover{
+  transform:scale(1.05);
+  border-color:var(--accent);
+  box-shadow:0 0 50px rgba(95,168,255,.28);
+}
+
+.rank img{
+  width:84px;
+  margin-bottom:18px;
+}
+.rank h3{
+  font-family:'Cinzel',serif;
+  letter-spacing:3px;
+  font-size:18px;
+  margin-bottom:14px;
+}
+.rank p{
+  font-size:14px;
+  line-height:1.9;
+  opacity:.92;
+}
+
+/* ================= GROUP ================= */
+.group{
+  display:flex;
+  gap:50px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.group .rank::before{display:none}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(35px)}
+  to{opacity:1;transform:none}
+}
+@keyframes titleReveal{
+  from{opacity:0;letter-spacing:22px}
+  to{opacity:1;letter-spacing:8px}
+}
+@keyframes flow{
+  0%{background-position:0 0}
+  100%{background-position:0 100%}
+}
+</style>
+</head>
+
+<body>
+
+<header id="top">
+  <div class="logo"><img src="assets/logo.png"></div>
+  <nav>
+    <a href="index.html">Welcome</a>
+    <a href="doctrine.html">Doctrine</a>
+    <a href="command.html">Command</a>
+    <a href="officers.html">Officers</a>
+    <a href="recruitment.html">Recruitment</a>
+  </nav>
+  
+</header>
+
+<section class="hero">
+  <div>
+    <h1>CHAIN OF COMMAND</h1>
+    <h2>AUTHORITY IS STRUCTURED, NOT ASSUMED</h2>
+  </div>
+</section>
+
+<section class="doctrine">
+  <p>
+    Authority within the Bobony City Police Department is not a personal possession,
+    nor a privilege claimed through confidence or force. It is an institutional trust,
+    issued through rank, defined by structure, and preserved through discipline.
+  </p>
+  <p>
+    Command exists so that chaos does not. Every rank, insignia, and position
+    serves a singular purpose — to ensure continuity of order regardless of
+    circumstance, personality, or pressure.
+  </p>
+  <p>
+    Leadership is not symbolic within this department. Orders are deliberate,
+    responsibility is absolute, and accountability moves upward as authority
+    flows downward.
+  </p>
+  <p>
+    The system does not bend to individuals. Individuals are shaped by the system.
+    In this structure, clarity replaces confusion, discipline replaces impulse,
+    and command replaces disorder.
+  </p>
+  <p>
+    This hierarchy is the spine of the department. It endures beyond any officer,
+    any shift, and any crisis — standing firm so the city remains stable.
+  </p>
+</section>
+
+<section class="command">
+  <div class="schema">
+
+    <div class="rank">
+      <img src="assets/ranks/chief.png">
+      <h3>CHIEF OF POLICE</h3>
+      <p>Supreme authority. Defines doctrine, command philosophy, and departmental direction.</p>
+    </div>
+
+    <div class="rank">
+      <img src="assets/ranks/deputy.png">
+      <h3>DEPUTY CHIEF</h3>
+      <p>Executes the Chief’s command and oversees all divisions.</p>
+    </div>
+
+    <div class="rank">
+      <img src="assets/ranks/captain.png">
+      <h3>CAPTAIN</h3>
+      <p>Executive enforcement and operational compliance authority.</p>
+    </div>
+
+    <div class="group">
+      <div class="rank"><img src="assets/ranks/lt_cpu.png"><h3>LIEUTENANT — CPU</h3><p>Commands Central Patrol operations.</p></div>
+      <div class="rank"><img src="assets/ranks/lt_db.png"><h3>LIEUTENANT — DB</h3><p>Oversees the Detective Bureau.</p></div>
+      <div class="rank"><img src="assets/ranks/lt_svu.png"><h3>LIEUTENANT — SVU</h3><p>Supervises Special Victims investigations.</p></div>
+    </div>
+
+    <div class="group">
+      <div class="rank"><img src="assets/ranks/detective2.png"><h3>DETECTIVE II</h3><p>Senior investigative command.</p></div>
+      <div class="rank"><img src="assets/ranks/detective1.png"><h3>DETECTIVE I</h3><p>Case-level investigative authority.</p></div>
+    </div>
+
+    <div class="group">
+      <div class="rank"><img src="assets/ranks/sergeant2.png"><h3>SERGEANT II</h3><p>Senior field supervision.</p></div>
+      <div class="rank"><img src="assets/ranks/sergeant1.png"><h3>SERGEANT I</h3><p>Direct patrol supervision.</p></div>
+      <div class="rank"><img src="assets/ranks/seniorlead.png"><h3>SENIOR LEAD</h3><p>Operational leadership.</p></div>
+    </div>
+
+    <div class="group">
+      <div class="rank"><img src="assets/ranks/officer3.png"><h3>POLICE OFFICER III</h3><p>Senior operational officer.</p></div>
+      <div class="rank"><img src="assets/ranks/officer2.png"><h3>POLICE OFFICER II</h3><p>Standard field officer.</p></div>
+      <div class="rank"><img src="assets/ranks/officer1.png"><h3>POLICE OFFICER I</h3><p>Entry operational officer.</p></div>
+    </div>
+
+    <div class="rank">
+      <img src="assets/ranks/rookie.png">
+      <h3>ROOKIE</h3>
+      <p>Training-level personnel under direct command supervision.</p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+window.addEventListener("scroll",()=>{
+  document.getElementById("top")
+    .classList.toggle("scrolled",window.scrollY>40);
+});
+</script>
+
+</body>
+</html>

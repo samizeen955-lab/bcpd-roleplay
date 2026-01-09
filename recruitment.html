@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BCPD — Recruitment & Application</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Orbitron:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#4cc3ff;
+  --glass:rgba(8,16,28,.65);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Inter,system-ui;
+  background:
+    linear-gradient(rgba(5,10,20,.9),rgba(5,10,20,.95)),
+    url("assets/images/recruitment-bg.jpg") center/cover fixed;
+  color:#e8f4ff;
+}
+
+/* SCANLINES */
+body::after{
+  content:"";
+  position:fixed;inset:0;
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,.025),
+    rgba(255,255,255,.025) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events:none;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  display:flex;justify-content:center;
+  gap:40px;
+  padding:18px;
+  background:rgba(5,10,20,.55);
+  backdrop-filter:blur(10px);
+  z-index:10;
+}
+nav a{
+  color:#cfeaff;
+  text-decoration:none;
+  font-family:Orbitron;
+  font-size:13px;
+  letter-spacing:2px;
+  position:relative;
+}
+nav a.active,
+nav a:hover{color:var(--blue)}
+nav a.active::after{
+  content:"";
+  position:absolute;
+  bottom:-8px;left:0;right:0;
+  height:2px;
+  background:var(--blue);
+}
+
+/* HERO */
+header{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:120px 20px 60px;
+}
+
+header h1{
+  font-family:Cinzel;
+  font-size:48px;
+  letter-spacing:4px;
+}
+header h2{
+  margin-top:12px;
+  font-size:14px;
+  letter-spacing:4px;
+  color:var(--blue);
+}
+
+.hero-statement{
+  max-width:900px;
+  margin-top:50px;
+  font-family:Cinzel;
+  font-size:22px;
+  line-height:1.9;
+  opacity:.95;
+}
+
+/* SECTION */
+section{
+  padding:90px 60px;
+}
+
+/* GLASS PANEL */
+.panel{
+  background:var(--glass);
+  backdrop-filter:blur(16px);
+  border-radius:22px;
+  padding:40px;
+  max-width:1100px;
+  margin:0 auto 80px;
+  box-shadow:0 0 50px rgba(0,0,0,.6);
+}
+
+/* TITLES */
+.section-title{
+  font-family:Cinzel;
+  font-size:28px;
+  letter-spacing:3px;
+  margin-bottom:24px;
+}
+.section-sub{
+  color:var(--blue);
+  font-size:13px;
+  letter-spacing:3px;
+  margin-bottom:30px;
+}
+
+/* DOCTRINE TEXT */
+.doctrine p{
+  font-size:17px;
+  line-height:2;
+  margin-bottom:20px;
+  opacity:.95;
+}
+
+/* FORM DISPLAY */
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+.form-field{
+  border:1px solid rgba(255,255,255,.12);
+  padding:14px 16px;
+  border-radius:10px;
+  opacity:.8;
+}
+.form-field span{
+  display:block;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:6px;
+  color:#9ccfff;
+}
+.form-field div{
+  font-size:14px;
+  opacity:.8;
+}
+
+/* FULL WIDTH */
+.form-full{grid-column:1/-1}
+
+/* ELIGIBILITY */
+.requirements{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:26px;
+}
+.req{
+  border-left:3px solid var(--blue);
+  padding-left:18px;
+  font-size:14px;
+  line-height:1.7;
+  opacity:.9;
+}
+
+/* CTA */
+.cta{
+  text-align:center;
+  margin-top:40px;
+}
+.cta a{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  padding:16px 28px;
+  font-family:Orbitron;
+  font-size:13px;
+  letter-spacing:3px;
+  color:var(--blue);
+  border:1px solid var(--blue);
+  text-decoration:none;
+  transition:.4s;
+}
+.cta a:hover{
+  background:var(--blue);
+  color:black;
+  box-shadow:0 0 35px var(--blue);
+}
+
+/* FOOTER */
+footer{
+  padding:50px;
+  text-align:center;
+  font-size:12px;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Welcome</a>
+        <a href="doctrine.html">Doctrine</a>
+        <a href="command.html">Command</a>
+        <a href="officers.html">Officers</a>
+        <a href="recruitment.html">Recruitment</a>
+      </nav>      
+
+<header>
+  <h1>RECRUITMENT & APPLICATION</h1>
+  <h2>ENTRY INTO THE BOBONY CITY POLICE DEPARTMENT</h2>
+
+  <div class="hero-statement">
+    “This department does not seek numbers.  
+    It selects individuals capable of discipline, restraint,  
+    and absolute adherence to command structure.”
+  </div>
+</header>
+
+<section>
+
+  <!-- PHILOSOPHY -->
+  <div class="panel doctrine">
+    <div class="section-title">RECRUITMENT PHILOSOPHY</div>
+    <div class="section-sub">INSTITUTIONAL DOCTRINE</div>
+
+    <p>
+      Joining the Bobony City Police Department is not an application process —
+      it is a commitment to structure.
+    </p>
+    <p>
+      Recruits are evaluated on maturity, judgment, communication,
+      and respect for the chain of command.
+      Entry begins not with a form, but with presence, conduct,
+      and adherence to established procedure.
+    </p>
+    <p>
+      This department does not negotiate its standards.
+      Those who enter are expected to rise to them.
+    </p>
+  </div>
+
+  <!-- APPLICATION FORMAT -->
+  <div class="panel">
+    <div class="section-title">APPLICATION FORMAT</div>
+    <div class="section-sub">DISPLAY ONLY — NO ON-SITE SUBMISSION</div>
+
+    <div class="form-grid">
+      <div class="form-field"><span>FULL LEGAL NAME</span><div>—</div></div>
+      <div class="form-field"><span>AGE</span><div>—</div></div>
+      <div class="form-field"><span>TIMEZONE</span><div>—</div></div>
+      <div class="form-field"><span>ROLE-PLAY EXPERIENCE</span><div>—</div></div>
+      <div class="form-field form-full"><span>WHY YOU WANT TO SERVE</span><div>—</div></div>
+      <div class="form-field"><span>AVAILABILITY</span><div>—</div></div>
+      <div class="form-field"><span>UNDERSTANDING OF CHAIN OF COMMAND</span><div>—</div></div>
+    </div>
+
+    <div class="cta">
+      <a href="https://discord.com/channels/1167631174588448790/1239285501614096495" target="_blank">
+        PROCEED TO OFFICIAL RECRUITMENT CHANNEL
+      </a>
+    </div>
+  </div>
+
+  <!-- EXPECTATIONS -->
+  <div class="panel">
+    <div class="section-title">ELIGIBILITY & EXPECTATIONS</div>
+    <div class="section-sub">NON-NEGOTIABLE STANDARDS</div>
+
+    <div class="requirements">
+      <div class="req">Demonstrated maturity and professionalism</div>
+      <div class="req">Respect for hierarchy and command authority</div>
+      <div class="req">Consistent activity and accountability</div>
+      <div class="req">Serious role-play conduct at all times</div>
+    </div>
+  </div>
+
+  <!-- RANK NOTICE -->
+  <div class="panel">
+    <div class="section-title">RANK ENTRY NOTICE</div>
+    <div class="section-sub">STRUCTURAL CLARIFICATION</div>
+
+    <p style="font-size:17px;line-height:1.9;opacity:.95">
+      All recruits enter at the rank of <strong>Rookie</strong>.
+      Advancement is earned through performance, conduct,
+      and command evaluation — never requested.
+    </p>
+  </div>
+
+</section>
+
+<footer>
+  OFFICIAL BCPD RECRUITMENT GATEWAY • INTEGRITY • DISCIPLINE • AUTHORITY
+</footer>
+
+</body>
+</html>
